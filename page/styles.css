@@ -180,3 +180,15 @@ dialog::backdrop{background:#0009}
 .table-wrap.narrow{max-width:760px;margin-left:auto;margin-right:auto}
 .results-table td.ours,.results-table th.ours{background:var(--accent-soft);color:var(--accent);font-weight:700}
 .cf-stack{max-width:860px;margin:0 auto}
+
+/* Resource pills and citation (style from the DiTaR project page) */
+.link-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.6em;margin:1.1em 0 0}
+.pill{display:inline-flex;align-items:center;gap:.45em;padding:.35em 1.05em .35em .85em;border:1px solid #e2e2e2;border-radius:999px;background:#fff;color:#333;font-size:.9em;line-height:1.5;text-decoration:none;transition:border-color .15s,color .15s,background .15s}
+.pill svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+a.pill:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);text-decoration:none}
+.bibtex{position:relative}
+.bibtex pre{margin:0;padding:1.1em 1.25em;overflow-x:auto;background:#f8f7f7;border:1px solid #eee;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72em;line-height:1.65;color:#444;white-space:pre-wrap;overflow-wrap:anywhere}
+.bibtex pre code{font:inherit;background:none;border:0;padding:0;color:inherit}
+.copy-button{position:absolute;top:.6em;right:.6em;padding:.15em .7em;border:1px solid #ddd;border-radius:4px;background:#fff;font-size:.75em;line-height:1.6;color:#555;cursor:pointer}
+.copy-button:hover,.copy-button.is-done{border-color:var(--accent);color:var(--accent)}
+@media screen and (max-width:736px){.bibtex pre{padding-top:2.9em}}

@@ -146,3 +146,22 @@ figureDialog.addEventListener('click', event => {
   });
   host.append(svg);
 })();
+
+/* ---------- Copy BibTeX ---------- */
+document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+  const target = document.querySelector(btn.dataset.copy);
+  try {
+    await navigator.clipboard.writeText(target.textContent);
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(target);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('copy');
+    sel.removeAllRanges();
+  }
+  btn.textContent = 'Copied';
+  btn.classList.add('is-done');
+  setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 1600);
+}));
