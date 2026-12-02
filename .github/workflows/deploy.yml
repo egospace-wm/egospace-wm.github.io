@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -17,17 +17,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Copy site files once
-        run: |
-          if [ ! -d page ]; then
-            git clone --depth 1 https://github.com/phai-lab/EgoSpace.git /tmp/src
-            cp -r /tmp/src/page page
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add page
-            git commit -m "Copy site files from phai-lab/EgoSpace"
-            git push
-          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
