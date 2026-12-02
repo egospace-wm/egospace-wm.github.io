@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1000">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="EgoSpace: egocentric world modeling with geometry-aligned actions and physics-based verification.">
+  <title>EgoSpace: Egocentric World Modeling with Geometry-Aligned Actions and Physics-Based Verification</title>
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to results</a>
+  <main id="main">
+    <header class="project-header">
+      <h1>EgoSpace</h1>
+      <h2>Egocentric World Modeling with Geometry-Aligned Actions<br>and Physics-Based Verification</h2>
+      <div id="team" class="project-team" aria-label="Authors and affiliations">
+        <!-- Authors are withheld while the paper is under review; fill in the list below for the public release. -->
+        <ul class="author-list" aria-label="Authors in paper order">
+          <li><span class="author-name">Anonymous Authors</span></li>
+        </ul>
+      </div>
+    </header>
+
+    <section id="video" aria-label="Project video">
+      <div class="grid-video" style="aspect-ratio:16/9">
+        <video controls playsinline preload="metadata" poster="assets/images/egospace-video.webp" aria-label="EgoSpace project video"><source src="assets/videos/egospace-video.mp4" type="video/mp4"></video>
+      </div>
+    </section>
+
+    <section id="introduction" class="opening">
+      <p class="project-intro">EgoSpace places head motion, hand motion, and scene geometry in one metric 3D space before generation,<br>then checks whether the generated interaction is physically plausible.</p>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <h3 id="results-title">Key Results <span class="result-legend">(↑ higher is better, ↓ lower is better)</span></h3>
+      <div class="result-metrics"><div class="row 50% uniform">
+        <div class="media-column third">
+          <strong class="result-value success-change" aria-label="Hand MPJPE decreases from 45.4 to 20.7 millimeters; lower is better"><span class="rate base">45.4</span><span class="rate-arrow" aria-hidden="true">→</span><span class="rate">20.7<span class="unit">mm</span></span></strong>
+          <h4 class="result-label">Hand MPJPE <span class="dir" aria-hidden="true">↓</span></h4>
+        </div>
+        <div class="media-column third">
+          <strong class="result-value success-change" aria-label="Simulated task success increases from 11.2 to 18.6 percent; higher is better"><span class="rate base">11.2<span class="unit">%</span></span><span class="rate-arrow" aria-hidden="true">→</span><span class="rate">18.6<span class="unit">%</span></span></strong>
+          <h4 class="result-label">Simulated task success <span class="dir" aria-hidden="true">↑</span></h4>
+        </div>
+        <div class="media-column third">
+          <strong class="result-value success-change" aria-label="Failures to follow rerouted hand commands decrease from 85.4 to 29.3 percent; lower is better"><span class="rate base">85.4<span class="unit">%</span></span><span class="rate-arrow" aria-hidden="true">→</span><span class="rate">29.3<span class="unit">%</span></span></strong>
+          <h4 class="result-label">Reroute violations <span class="dir" aria-hidden="true">↓</span></h4>
+        </div>
+      </div></div>
+    </section>
+
+    <section id="abstract">
+      <h3>Abstract</h3>
+      <p class="abstract">Egocentric world models now generate realistic first-person interactions from head and hand actions, offering a promising data source for embodied learning. However, existing models either omit explicit 3D geometry or provide it without resolving its depth order with the hands, leaving the generator to place each hand relative to the observed geometry. When this placement fails, generated interactions drift from the commanded actions even though the videos look convincing. Our key insight is that, given the initial frame, the commanded actions already determine where each hand lies relative to the observed geometry, so this placement can be computed before generation. To this end, we present EgoSpace, which aligns head and hand actions with the initial-frame geometry in one metric 3D space anchored at the initial camera. Compositing the hands with this geometry by depth along the head trajectory turns these geometry-aligned actions into a single action video that conditions a pretrained video diffusion model, which can focus on how the interaction unfolds. A realistic video can still depict an interaction that a physical hand could not reproduce. We therefore introduce a physics-based verification that progresses from counterfactual hand edits to dexterous execution of the reconstructed interaction in simulation. On HOT3D and H2O, EgoSpace reduces hand MPJPE from 45.4 to 20.7&nbsp;mm and raises simulated task success from 11.2% to 18.6% (26.7% for real videos) over EgoHOI with separate head and hand control. It also reduces failures to follow rerouted hand commands from 85.4% to 29.3%.</p>
+    </section>
+
+    <section id="method">
+      <h3>Geometry-Aligned Actions</h3>
+      <div class="setup-copy">Head motion, hand motion and the initial-frame scene are placed in one metric 3D space and rendered together into a single action video, so where each hand lies relative to the scene is fixed <b>before</b> generation. A trainable action branch injects this video into a frozen Wan&nbsp;2.1 backbone.</div>
+      <div class="row 50% uniform setup-figure">
+        <figure class="media-column full">
+          <button class="image fit figure-open" data-figure-title="Overview of the EgoSpace pipeline" aria-label="Enlarge pipeline overview"><img src="assets/images/fig2_v2_pc.webp" width="2600" height="1050" loading="lazy" decoding="async" alt="Figure 2: hands, ego-motion and first frame are placed in a shared metric 3D scene, rendered into a unified action video that conditions the DiT through an action controller, with a causal object reference branch; generated videos are evaluated by counterfactual action, RGB force and moment, and executability in simulation"></button>
+        </figure>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <h3>Comparison with Baselines</h3>
+      <div class="chart-toolbar">
+        <div class="segmented" role="group" aria-label="Select example clip">
+          <button class="active" data-compare="hot3d-a" aria-pressed="true">HOT3D · example 1</button>
+          <button data-compare="hot3d-b" aria-pressed="false">HOT3D · example 2</button>
+          <button data-compare="h2o" aria-pressed="false">H2O</button>
+        </div>
+      </div>
+      <div class="grid-video" style="--cols:4;--rows:2;aspect-ratio:1452/724">
+        <video id="compare-video" class="autoplay" controls muted loop playsinline preload="metadata" poster="assets/images/compare-hot3d-a.webp" aria-label="Side-by-side rollouts: first frame, real video, EgoSpace, EgoHOI, Uni3C, EgoSim, Generated Reality and JCV"><source src="assets/videos/compare-hot3d-a.mp4" type="video/mp4"></video>
+        <ol class="grid-labels" aria-hidden="true">
+          <li>First frame</li><li>Real video</li><li class="ours">EgoSpace (Ours)</li><li>EgoHOI</li>
+          <li>Uni3C</li><li>EgoSim</li><li>GR</li><li>JCV</li>
+        </ol>
+      </div>
+
+      <h4 class="table-title">Pixel fidelity and kinematic accuracy</h4>
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th rowspan="2" class="method">Method</th><th colspan="5">Pixel fidelity</th><th colspan="2">Ego-motion</th><th colspan="3">Hand</th><th colspan="2">Object</th></tr>
+            <tr><th>PSNR↑</th><th>SSIM↑</th><th>LPIPS↓</th><th>FVD↓</th><th>Obj. CLIP↑</th><th>ATE↓</th><th>RRE↓</th><th>MPJPE↓</th><th>Miss↓</th><th>Halluc.↓</th><th>Pos.↓</th><th>Rot.↓</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="method">Wan 2.1</td><td>12.49</td><td>0.344</td><td>0.600</td><td>28.45</td><td>0.804</td><td>7.218</td><td>10.19</td><td>50.51</td><td>25.0</td><td>6.09</td><td>6.94</td><td>19.9</td></tr>
+            <tr><td class="method">EgoHOI</td><td>19.36</td><td>0.646</td><td>0.320</td><td>10.01</td><td>0.873</td><td>2.803</td><td>0.702</td><td>45.37</td><td>5.32</td><td>5.10</td><td>3.74</td><td>13.7</td></tr>
+            <tr><td class="method">Uni3C</td><td>17.64</td><td>0.590</td><td>0.384</td><td>18.29</td><td>0.856</td><td>3.781</td><td>1.040</td><td>51.77</td><td>4.87</td><td>6.44</td><td>4.54</td><td>16.9</td></tr>
+            <tr><td class="method">EgoSim</td><td>14.29</td><td>0.401</td><td>0.464</td><td>26.20</td><td>0.837</td><td>4.405</td><td>1.998</td><td>29.47</td><td>6.44</td><td>3.44</td><td>17.4</td><td>26.5</td></tr>
+            <tr><td class="method">GR</td><td>14.50</td><td>0.419</td><td>0.546</td><td>17.28</td><td>0.839</td><td>7.104</td><td>8.147</td><td>30.40</td><td>5.28</td><td>3.45</td><td>5.20</td><td>19.0</td></tr>
+            <tr><td class="method">JCV</td><td>14.88</td><td>0.430</td><td>0.517</td><td>14.39</td><td>0.858</td><td>6.051</td><td>7.472</td><td>21.53</td><td>4.10</td><td>3.21</td><td>5.00</td><td>18.4</td></tr>
+            <tr class="ours"><td class="method">EgoSpace (Ours)</td><td>20.96</td><td>0.659</td><td>0.291</td><td>6.66</td><td>0.901</td><td>2.758</td><td>0.685</td><td>20.70</td><td>3.25</td><td>2.76</td><td>2.85</td><td>10.9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">ATE in cm, RRE in degrees, MPJPE in mm, miss / hallucination in %, object position in cm and rotation in degrees.</p>
+    </section>
+
+    <section id="verification">
+      <h3>Physics-Based Verification</h3>
+      <div class="setup-copy">
+        A realistic video can still depict an interaction that a physical hand could not reproduce. We test whether objects respond to edited hand actions, and whether the interaction can be executed by dexterous hands in simulation.
+      </div>
+
+      <div class="task-group" id="counterfactual">
+        <h4>(1) Counterfactual Action Following</h4>
+        <div class="task-copy">Only the hand command is edited. <b>Withdraw:</b> the hand stops 5&nbsp;cm before the object, so the object must stay. <b>Reroute:</b> the hand is moved 15&nbsp;cm sideways after lift-off, so the object must follow. Top: the edited action in 3D. Bottom: real video vs. rollouts from the edited action.</div>
+        <div class="legend-row" aria-hidden="true"><span><i class="swatch cyan"></i>commanded hand</span><span><i class="swatch violet"></i>object</span><span><b class="tick">✓</b> expected response</span><span><b class="cross">✗</b> violation</span></div>
+        <div class="cf-block">
+          <div class="grid-video cf-stack" style="aspect-ratio:1448/1414">
+            <video class="autoplay" controls muted loop playsinline preload="none" poster="assets/images/cfstack-withdraw-clip-001995.webp" aria-label="Withdraw: the edited action in 3D, then real video, EgoSpace and baseline rollouts"><source src="assets/videos/cfstack-withdraw-clip-001995.mp4" type="video/mp4"></video>
+          </div>
+        </div>
+        <div class="cf-block">
+          <div class="grid-video cf-stack" style="aspect-ratio:1448/1414">
+            <video class="autoplay" controls muted loop playsinline preload="none" poster="assets/images/cfstack-reroute.webp" aria-label="Reroute: the edited action in 3D, then real video, EgoSpace and baseline rollouts"><source src="assets/videos/cfstack-reroute.mp4" type="video/mp4"></video>
+          </div>
+        </div>
+        <div class="table-wrap narrow">
+          <table class="results-table compact">
+            <thead><tr><th class="method">Violation (%)↓</th><th>EgoHOI</th><th>Uni3C</th><th>EgoSim</th><th>GR</th><th>JCV</th><th class="ours">EgoSpace</th></tr></thead>
+            <tbody>
+              <tr><td class="method">Withdraw</td><td>66.0</td><td>34.0</td><td>28.3</td><td>60.4</td><td>45.3</td><td class="ours">22.6</td></tr>
+              <tr><td class="method">Reroute</td><td>85.4</td><td>80.5</td><td>51.2</td><td>50.0</td><td>40.5</td><td class="ours">29.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="task-group" id="simulation">
+        <h4>(2) Dexterous Execution in Simulation</h4>
+        <div class="task-copy">Hands, camera and object are recovered from each rollout and retargeted to dexterous hands, which must move the object along the reconstructed trajectory through contact alone.</div>
+        <div class="segmented sim-tabs" role="group" aria-label="Select simulation example">
+          <button class="active" data-sim="h2o-book" aria-pressed="true">Example 1</button>
+          <button data-sim="clip-002301" aria-pressed="false">Example 2</button>
+          <button data-sim="clip-002140" aria-pressed="false">Example 3</button>
+        </div>
+        <div class="grid-video sim-video" style="aspect-ratio:16/9">
+          <video id="sim-video" class="autoplay" controls muted loop playsinline preload="none" poster="assets/images/sim-h2o-book.webp" aria-label="EgoSpace rollout, its dexterous-hand simulation with per-hand contact-force maps, and per-finger contact-force shares"><source src="assets/videos/sim-h2o-book.mp4" type="video/mp4"></video>
+        </div>
+
+        <div class="table-wrap narrow">
+          <table class="results-table compact">
+            <thead><tr><th class="method">Method</th><th>Task succ. (%)↑</th><th>Trans-AUC<sub>10</sub>↑</th></tr></thead>
+            <tbody>
+              <tr class="reference"><td class="method">Real video</td><td>26.71</td><td>0.2388</td></tr>
+              <tr><td class="method">EgoHOI</td><td>11.18</td><td>0.1458</td></tr>
+              <tr><td class="method">Uni3C</td><td>9.94</td><td>0.1453</td></tr>
+              <tr><td class="method">EgoSim</td><td>10.56</td><td>0.1594</td></tr>
+              <tr><td class="method">GR</td><td>8.70</td><td>0.1291</td></tr>
+              <tr><td class="method">JCV</td><td>10.56</td><td>0.1299</td></tr>
+              <tr class="ours"><td class="method">EgoSpace (Ours)</td><td>18.63</td><td>0.2108</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ranking">
+      <h3>Visual Rank ≠ Physical Rank</h3>
+      <div class="rank-row">
+        <figure class="rank-figure">
+          <div id="rank-chart" class="rank-chart" role="img" aria-label="Scatter plot of PSNR against simulated Trans-AUC for each method"></div>
+        </figure>
+        <div class="side-copy rank-copy">
+          <p>Visual fidelity does not imply physical executability. Uni3C exceeds EgoSim by 3.35&nbsp;dB in PSNR, yet its rollouts achieve a lower simulated Trans-AUC<sub>10</sub>, so rankings by pixel metrics and by physics-based verification can disagree. EgoSpace attains the highest score on both axes.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">Page layout adapted from the <a href="https://touch-scale.github.io/" target="_blank" rel="noopener noreferrer">TouchScale</a> and UMI project pages (Strata by HTML5 UP, CCA 3.0).</footer>
+  </main>
+  <dialog id="figure-dialog" aria-labelledby="figure-title">
+    <div class="dialog-header"><h2 id="figure-title"></h2><button id="figure-close" class="dialog-close" aria-label="Close enlarged figure">×</button></div>
+    <div class="figure-viewport"><img id="figure-image" alt=""></div>
+  </dialog>
+</body>
+</html>
