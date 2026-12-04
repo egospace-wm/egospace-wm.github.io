@@ -51,11 +51,15 @@
 
       <div class="task-group demo3d" id="demo-geometry" data-demo3d="cloud" data-base="assets/demo3d/geometry">
         <h4>Geometry-Aligned Actions</h4>
-        <div class="task-copy">Head motion (blue camera), hand motion and the initial-frame point cloud share one metric 3D space. Switch to <b>head-camera view</b> to see that rendering this space from the head camera gives the action video that conditions EgoSpace.</div>
-        <div class="demo3d-body side">
-          <div class="demo3d-canvas"><span class="demo3d-loading">Loading 3D scene…</span><span class="demo3d-hint" aria-hidden="true">drag to orbit · right-drag to pan · scroll to zoom</span></div>
+        <div class="task-copy">The three action conditions, head motion, hand motion and the initial frame, are placed in one metric 3D space. Switch to <b>head-camera view</b> to see that rendering this space from the head camera gives the geometry-aligned action video that conditions EgoSpace.</div>
+        <div class="demo3d-body geo">
+          <div class="demo3d-cards">
+            <video data-follow muted loop playsinline preload="auto" src="assets/demo3d/geometry/cards.mp4" aria-label="Input conditions: head motion, hand motion, initial frame"></video>
+            <span class="card-label" style="top:calc(33.33% - 1.9em)">Head motion</span><span class="card-label" style="top:calc(66.67% - 1.6em)">Hand motion</span><span class="card-label dark" style="bottom:0">Initial frame</span>
+          </div>
+          <div class="demo3d-canvas"><div class="demo3d-labels"></div><span class="demo3d-loading">Loading 3D scene…</span><span class="demo3d-hint" aria-hidden="true">drag to orbit · right-drag to pan · scroll to zoom</span></div>
           <div class="demo3d-side">
-            <div class="demo3d-video stack"><video muted loop playsinline preload="auto" poster="assets/demo3d/geometry/poster.jpg" src="assets/demo3d/geometry/action_ours.mp4" aria-label="Geometry-aligned action video (top) and EgoSpace generated video (bottom)"></video>
+            <div class="demo3d-video stack"><video data-master muted loop playsinline preload="auto" poster="assets/demo3d/geometry/poster.jpg" src="assets/demo3d/geometry/action_ours.mp4" aria-label="Geometry-aligned action video (top) and EgoSpace generated video (bottom)"></video>
               <span class="cell-label" style="top:0">Geometry-aligned action video</span><span class="cell-label ours" style="top:50%">EgoSpace generated video</span></div>
           </div>
         </div>
@@ -71,15 +75,15 @@
 
       <div class="task-group demo3d" id="demo-cf" data-demo3d="cloud" data-base="assets/demo3d/cf_withdraw">
         <h4>Counterfactual Action Following</h4>
-        <div class="task-copy">Only the hand command is edited; both models receive the same edited action (cyan hands, orange path). <span data-cf-caption="withdraw"><b>Withdraw:</b> the hands stop 5&nbsp;cm before the flask and never touch it, so the flask must stay still.</span><span data-cf-caption="reroute" hidden><b>Reroute:</b> the hand grasps the bottle and is then moved 15&nbsp;cm elsewhere, so the bottle must follow.</span></div>
+        <div class="task-copy">Only the hand command is edited, and both EgoSpace and the baseline receive the same edited action. <span data-cf-caption="withdraw"><b>Withdraw:</b> the hand stops 5&nbsp;cm before the object, so the object must stay still.</span><span data-cf-caption="reroute" hidden><b>Reroute:</b> the hand is moved 15&nbsp;cm sideways after lift-off, so the object must follow.</span> Top: the edited action in 3D, with the live hand–object distance. Bottom: real video vs. rollouts from the edited action.</div>
         <div class="segmented sim-tabs" role="group" aria-label="Select edit">
           <button class="active" aria-pressed="true" data-cf-unit="withdraw" data-base="assets/demo3d/cf_withdraw" data-video="assets/videos/cf-withdraw-clip-001995.mp4" data-poster="assets/images/cf-withdraw-clip-001995.webp">Withdraw</button>
           <button aria-pressed="false" data-cf-unit="reroute" data-base="assets/demo3d/cf_reroute" data-video="assets/videos/cf-reroute.mp4" data-poster="assets/images/cf-reroute.webp">Reroute</button>
         </div>
-        <div class="legend-row" aria-hidden="true"><span><i class="swatch cyan"></i>edited hand command</span><span><i class="swatch orange"></i>edited hand path</span><span><i class="swatch violet"></i>object</span><span><i class="swatch red"></i>hand–object gap</span></div>
+        <div class="legend-row" aria-hidden="true"><span><i class="swatch cyan"></i>edited hand action</span><span><i class="swatch orange"></i>edited hand path</span><span><i class="swatch violet"></i>target object (point cloud)</span><span><i class="swatch green"></i>object in contact</span><span><i class="swatch dashed"></i>hand–object distance</span><span><i class="swatch frust"></i>head camera</span></div>
         <div class="demo3d-body below">
-          <div class="demo3d-canvas"><span class="demo3d-loading">Loading 3D scene…</span><span class="demo3d-hint" aria-hidden="true">drag to orbit · right-drag to pan · scroll to zoom</span></div>
-          <div class="demo3d-video wide"><video muted loop playsinline preload="auto" poster="assets/images/cf-withdraw-clip-001995.webp" src="assets/videos/cf-withdraw-clip-001995.mp4" aria-label="Real video, EgoSpace and baseline rollouts of the edited action"></video></div>
+          <div class="demo3d-canvas"><div class="demo3d-subtitle"></div><div class="demo3d-labels"></div><span class="demo3d-loading">Loading 3D scene…</span><span class="demo3d-hint" aria-hidden="true">drag to orbit · right-drag to pan · scroll to zoom</span></div>
+          <div class="demo3d-video wide"><video data-master muted loop playsinline preload="auto" poster="assets/images/cf-withdraw-clip-001995.webp" src="assets/videos/cf-withdraw-clip-001995.mp4" aria-label="Real video, EgoSpace and baseline rollouts of the edited action"></video></div>
         </div>
         <div class="demo3d-bar">
           <button class="demo3d-play" aria-label="Play or pause"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
@@ -87,17 +91,34 @@
           <div class="demo3d-speed segmented" role="group" aria-label="Playback speed"><button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" class="active">1×</button></div>
           <button class="demo3d-reset demo3d-btn">Reset view</button>
         </div>
-        <p class="demo3d-readout" aria-live="off"></p>
+        <div class="table-wrap narrow">
+          <table class="results-table compact">
+            <thead><tr><th class="method">Violation (%)↓</th><th>EgoHOI</th><th>Uni3C</th><th>EgoSim</th><th>GR</th><th>JCV</th><th class="ours">EgoSpace</th></tr></thead>
+            <tbody>
+              <tr><td class="method">Withdraw</td><td>66.0</td><td>34.0</td><td>28.3</td><td>60.4</td><td>45.3</td><td class="ours">22.6</td></tr>
+              <tr><td class="method">Reroute</td><td>85.4</td><td>80.5</td><td>51.2</td><td>50.0</td><td>40.5</td><td class="ours">29.3</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <div class="task-group demo3d" id="demo-sim" data-demo3d="sim" data-base="assets/demo3d/sim">
+      <div class="task-group demo3d" id="demo-sim" data-demo3d="sim">
         <h4>Dexterous Execution in Simulation</h4>
-        <div class="task-copy">“Put down the book” (H2O). Hands, camera and object are recovered from the EgoSpace rollout and retargeted to dexterous hands (right blue, left orange), which move the book through contact alone. Green ghost: the reconstructed object trajectory to follow; dots: hand–object contacts, coloured by normal force.</div>
-        <div class="demo3d-body side">
-          <div class="demo3d-canvas"><span class="demo3d-loading">Loading 3D scene…</span><span class="demo3d-hint" aria-hidden="true">drag to orbit · right-drag to pan · scroll to zoom</span></div>
+        <div class="task-copy">Hands, camera and object are recovered from each EgoSpace rollout and retargeted to dexterous hands (right blue, left orange), which must move the object along the reconstructed trajectory through contact alone. <span data-sim-caption="ex1">“Put down the book” (H2O).</span><span data-sim-caption="ex3" hidden>HOT3D wooden spoon (left hand only: the right hand never touches it). This rollout is shown as a fixed-view render.</span></div>
+        <div class="segmented sim-tabs" role="group" aria-label="Select simulation example">
+          <button class="active" aria-pressed="true" data-sim-example="ex1" data-base="assets/demo3d/sim" data-has3d="1">Example 1</button>
+          <button aria-pressed="false" data-sim-example="ex3" data-base="assets/demo3d/sim_002140" data-has3d="0">Example 3</button>
+        </div>
+        <div class="demo3d-body sim">
           <div class="demo3d-side">
-            <div class="demo3d-video"><video muted loop playsinline preload="auto" poster="assets/demo3d/sim/poster.jpg" src="assets/demo3d/sim/egospace.mp4" aria-label="EgoSpace generated video"></video><span class="cell-label ours" style="top:0">EgoSpace generated video</span></div>
-            <div class="legend-col" aria-hidden="true"><span><i class="swatch green"></i>reference object pose</span><span><i class="dot-scale"></i>contact force: low → high</span></div>
+            <div class="demo3d-video"><video data-master muted loop playsinline preload="auto" poster="assets/demo3d/sim/poster.jpg" src="assets/demo3d/sim/egospace.mp4" aria-label="EgoSpace generated video"></video><span class="cell-label ours" style="top:0">EgoSpace</span></div>
+          </div>
+          <div class="demo3d-canvas"><video class="sim-render" data-follow muted loop playsinline preload="auto" aria-label="Simulation render"></video><span class="demo3d-loading">Loading 3D scene…</span><span class="demo3d-hint" aria-hidden="true">drag to orbit · right-drag to pan · scroll to zoom</span>
+            <span class="cell-label sim-label" style="top:0">simulation</span>
+            <span class="sim-success" aria-hidden="true">task success <b>✓</b></span>
+            <figure class="heat heat-L"><figcaption>left hand</figcaption><video data-follow muted loop playsinline preload="auto"></video></figure>
+            <figure class="heat heat-R"><figcaption>right hand</figcaption><video data-follow muted loop playsinline preload="auto"></video></figure>
+            <span class="force-scale" aria-hidden="true">contact force <i></i> <small>none → high</small></span>
           </div>
         </div>
         <div class="demo3d-bar">
@@ -106,7 +127,25 @@
           <div class="demo3d-speed segmented" role="group" aria-label="Playback speed"><button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" class="active">1×</button></div>
           <button class="demo3d-reset demo3d-btn">Reset view</button>
         </div>
-        <p class="demo3d-readout" aria-live="off"></p>
+        <div class="dex-charts">
+          <div class="dex-chart" data-side="L"><h5 class="l">left hand: share of contact force per finger</h5><div class="chart-box"><canvas></canvas><i class="future"></i><i class="playhead"></i></div></div>
+          <div class="dex-chart" data-side="R"><h5 class="r">right hand: share of contact force per finger</h5><div class="chart-box"><canvas></canvas><i class="future"></i><i class="playhead"></i></div></div>
+          <div class="finger-legend" aria-hidden="true"><span><i style="background:#ff4d6d"></i>thumb</span><span><i style="background:#ffb000"></i>index</span><span><i style="background:#21d19f"></i>middle</span><span><i style="background:#3d9bff"></i>ring</span><span><i style="background:#b57bff"></i>pinky</span><span><i style="background:#8a8f99"></i>palm</span><span><i style="background:#e5e7eb"></i>no contact</span></div>
+        </div>
+        <div class="table-wrap narrow">
+          <table class="results-table compact">
+            <thead><tr><th class="method">Method</th><th>Task succ. (%)↑</th><th>Trans-AUC<sub>10</sub>↑</th></tr></thead>
+            <tbody>
+              <tr class="reference"><td class="method">Real video</td><td>26.71</td><td>0.2388</td></tr>
+              <tr><td class="method">EgoHOI</td><td>11.18</td><td>0.1458</td></tr>
+              <tr><td class="method">Uni3C</td><td>9.94</td><td>0.1453</td></tr>
+              <tr><td class="method">EgoSim</td><td>10.56</td><td>0.1594</td></tr>
+              <tr><td class="method">GR</td><td>8.70</td><td>0.1291</td></tr>
+              <tr><td class="method">JCV</td><td>10.56</td><td>0.1299</td></tr>
+              <tr class="ours"><td class="method">EgoSpace (Ours)</td><td>18.63</td><td>0.2108</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -135,16 +174,6 @@
     <section id="abstract">
       <h3>Abstract</h3>
       <p class="abstract">Egocentric world models now generate realistic first-person interactions from head and hand actions, offering a promising data source for embodied learning. However, existing models either omit explicit 3D geometry or provide it without resolving its depth order with the hands, leaving the generator to place each hand relative to the observed geometry. When this placement fails, generated interactions drift from the commanded actions even though the videos look convincing. Our key insight is that, given the initial frame, the commanded actions already determine where each hand lies relative to the observed geometry, so this placement can be computed before generation. To this end, we present EgoSpace, which aligns head and hand actions with the initial-frame geometry in one metric 3D space anchored at the initial camera. Compositing the hands with this geometry by depth along the head trajectory turns these geometry-aligned actions into a single action video that conditions a pretrained video diffusion model, which can focus on how the interaction unfolds. A realistic video can still depict an interaction that a physical hand could not reproduce. We therefore introduce a physics-based verification that progresses from counterfactual hand edits to dexterous execution of the reconstructed interaction in simulation. On HOT3D and H2O, EgoSpace reduces hand MPJPE from 45.4 to 20.7&nbsp;mm and raises simulated task success from 11.2% to 18.6% (26.7% for real videos) over EgoHOI with separate head and hand control. It also reduces failures to follow rerouted hand commands from 85.4% to 29.3%.</p>
-    </section>
-
-    <section id="method">
-      <h3>Geometry-Aligned Actions</h3>
-      <div class="setup-copy">Head motion, hand motion and the initial-frame scene are placed in one metric 3D space and rendered together into a single action video, so where each hand lies relative to the scene is fixed <b>before</b> generation. A trainable action branch injects this video into a frozen Wan&nbsp;2.1 backbone.</div>
-      <div class="row 50% uniform setup-figure">
-        <figure class="media-column full">
-          <button class="image fit figure-open" data-figure-title="Overview of the EgoSpace pipeline" aria-label="Enlarge pipeline overview"><img src="assets/images/fig2_v2_pc.webp" width="2600" height="1050" loading="lazy" decoding="async" alt="Figure 2: hands, ego-motion and first frame are placed in a shared metric 3D scene, rendered into a unified action video that conditions the DiT through an action controller, with a causal object reference branch; generated videos are evaluated by counterfactual action, RGB force and moment, and executability in simulation"></button>
-        </figure>
-      </div>
     </section>
 
     <section id="comparison">
@@ -183,66 +212,6 @@
         </table>
       </div>
       <p class="table-note">ATE in cm, RRE in degrees, MPJPE in mm, miss / hallucination in %, object position in cm and rotation in degrees.</p>
-    </section>
-
-    <section id="verification">
-      <h3>Physics-Based Verification</h3>
-      <div class="setup-copy">
-        A realistic video can still depict an interaction that a physical hand could not reproduce. We test whether objects respond to edited hand actions, and whether the interaction can be executed by dexterous hands in simulation.
-      </div>
-
-      <div class="task-group" id="counterfactual">
-        <h4>(1) Counterfactual Action Following</h4>
-        <div class="task-copy">Only the hand command is edited. <b>Withdraw:</b> the hand stops 5&nbsp;cm before the object, so the object must stay. <b>Reroute:</b> the hand is moved 15&nbsp;cm sideways after lift-off, so the object must follow. Top: the edited action in 3D. Bottom: real video vs. rollouts from the edited action.</div>
-        <div class="legend-row" aria-hidden="true"><span><i class="swatch cyan"></i>commanded hand</span><span><i class="swatch violet"></i>object</span><span><b class="tick">✓</b> expected response</span><span><b class="cross">✗</b> violation</span></div>
-        <div class="cf-block">
-          <div class="grid-video cf-stack" style="aspect-ratio:1448/1414">
-            <video class="autoplay" controls muted loop playsinline preload="none" poster="assets/images/cfstack-withdraw-clip-001995.webp" aria-label="Withdraw: the edited action in 3D, then real video, EgoSpace and baseline rollouts"><source src="assets/videos/cfstack-withdraw-clip-001995.mp4" type="video/mp4"></video>
-          </div>
-        </div>
-        <div class="cf-block">
-          <div class="grid-video cf-stack" style="aspect-ratio:1448/1414">
-            <video class="autoplay" controls muted loop playsinline preload="none" poster="assets/images/cfstack-reroute.webp" aria-label="Reroute: the edited action in 3D, then real video, EgoSpace and baseline rollouts"><source src="assets/videos/cfstack-reroute.mp4" type="video/mp4"></video>
-          </div>
-        </div>
-        <div class="table-wrap narrow">
-          <table class="results-table compact">
-            <thead><tr><th class="method">Violation (%)↓</th><th>EgoHOI</th><th>Uni3C</th><th>EgoSim</th><th>GR</th><th>JCV</th><th class="ours">EgoSpace</th></tr></thead>
-            <tbody>
-              <tr><td class="method">Withdraw</td><td>66.0</td><td>34.0</td><td>28.3</td><td>60.4</td><td>45.3</td><td class="ours">22.6</td></tr>
-              <tr><td class="method">Reroute</td><td>85.4</td><td>80.5</td><td>51.2</td><td>50.0</td><td>40.5</td><td class="ours">29.3</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="task-group" id="simulation">
-        <h4>(2) Dexterous Execution in Simulation</h4>
-        <div class="task-copy">Hands, camera and object are recovered from each rollout and retargeted to dexterous hands, which must move the object along the reconstructed trajectory through contact alone.</div>
-        <div class="segmented sim-tabs" role="group" aria-label="Select simulation example">
-          <button class="active" data-sim="h2o-book" aria-pressed="true">Example 1</button>
-          <button data-sim="clip-002301" aria-pressed="false">Example 2</button>
-          <button data-sim="clip-002140" aria-pressed="false">Example 3</button>
-        </div>
-        <div class="grid-video sim-video" style="aspect-ratio:16/9">
-          <video id="sim-video" class="autoplay" controls muted loop playsinline preload="none" poster="assets/images/sim-h2o-book.webp" aria-label="EgoSpace rollout, its dexterous-hand simulation with per-hand contact-force maps, and per-finger contact-force shares"><source src="assets/videos/sim-h2o-book.mp4" type="video/mp4"></video>
-        </div>
-
-        <div class="table-wrap narrow">
-          <table class="results-table compact">
-            <thead><tr><th class="method">Method</th><th>Task succ. (%)↑</th><th>Trans-AUC<sub>10</sub>↑</th></tr></thead>
-            <tbody>
-              <tr class="reference"><td class="method">Real video</td><td>26.71</td><td>0.2388</td></tr>
-              <tr><td class="method">EgoHOI</td><td>11.18</td><td>0.1458</td></tr>
-              <tr><td class="method">Uni3C</td><td>9.94</td><td>0.1453</td></tr>
-              <tr><td class="method">EgoSim</td><td>10.56</td><td>0.1594</td></tr>
-              <tr><td class="method">GR</td><td>8.70</td><td>0.1291</td></tr>
-              <tr><td class="method">JCV</td><td>10.56</td><td>0.1299</td></tr>
-              <tr class="ours"><td class="method">EgoSpace (Ours)</td><td>18.63</td><td>0.2108</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
     </section>
 
     <section id="ranking">

@@ -233,3 +233,46 @@ a.pill:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 .dot-scale{display:inline-block;width:3.2em;height:.6em;margin-right:.45em;vertical-align:middle;border-radius:3px;background:linear-gradient(90deg,#ffd000,#ff8000,#cc1a00)}
 #demos .task-group:first-of-type{margin-top:0}
 @media screen and (max-width:980px){.demo3d-body.side{grid-template-columns:1fr}.demo3d-canvas{min-height:22em}.demo3d-bar{flex-wrap:wrap}}
+/* demo3d v2: input cards, CF labels, simulation plots */
+.demo3d-body.geo{display:grid;grid-template-columns:14% 1fr 26%;gap:.8em;align-items:stretch}
+.demo3d-cards{position:relative;align-self:center}
+.demo3d-cards video{display:block;width:100%;height:auto;border-radius:8px}
+.card-label{position:absolute;left:0;right:0;text-align:center;font-size:.6em;line-height:1.6;color:#555;font-weight:700}
+.card-label.dark{color:#fff;background:rgba(40,46,56,.6);border-radius:0 0 8px 8px}
+.demo3d-labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.chip3d{position:absolute;left:0;top:0;white-space:nowrap;font-size:.68em;line-height:1.5;font-weight:700;color:#282c34;background:rgba(255,255,255,.92);border:2px solid #282c34;border-radius:8px;padding:.1em .6em;opacity:0;transition:opacity .15s}
+.chip3d.green{color:#2e9d57;border-color:#2e9d57}.chip3d.orange{color:#e88028;border-color:#e88028}
+.demo3d-subtitle{position:absolute;top:.6em;left:50%;transform:translateX(-50%);z-index:2;max-width:94%;text-align:center;font-size:.72em;line-height:1.45;font-weight:700;color:#282c34;background:rgba(255,255,255,.88);padding:.2em .8em;border-radius:8px;pointer-events:none}
+.swatch.dashed{background:repeating-linear-gradient(90deg,#282c34 0 6px,transparent 6px 10px)}
+.swatch.frust{background:#cdd9ee;border:1px solid #175a9e;height:.6em!important}
+.demo3d-body.sim{display:grid;grid-template-columns:38% 1fr;gap:.8em;align-items:stretch}
+.demo3d-body.sim .demo3d-canvas{min-height:0;aspect-ratio:1/1}
+.demo3d-body.sim .demo3d-side{justify-content:center}
+.sim-render{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.demo3d-canvas.no3d canvas,.demo3d-canvas.no3d .demo3d-hint{display:none}
+.demo3d-canvas.no3d .sim-render{display:block}
+.demo3d-canvas.no3d{cursor:default}
+.sim-label{z-index:3}
+.heat{position:absolute;bottom:2.2em;width:27%;margin:0;z-index:3;background:#fff;border:3px solid;border-radius:10px;overflow:hidden}
+.heat video{display:block;width:100%;height:auto}
+.heat figcaption{position:absolute;top:.2em;left:0;right:0;text-align:center;font-size:.55em;line-height:1.4;font-weight:700}
+.heat-L{left:.6em;border-color:#f28c26}.heat-L figcaption{color:#f28c26}
+.heat-R{right:.6em;border-color:#2e78e6}.heat-R figcaption{color:#2e78e6}
+.force-scale{position:absolute;right:.7em;bottom:.45em;z-index:3;font-size:.55em;line-height:1.4;color:#555;font-weight:700;display:flex;align-items:center;gap:.4em}
+.force-scale i{display:inline-block;width:6em;height:.7em;border-radius:3px;background:linear-gradient(90deg,#0d0887,#6a00a8,#b12a90,#e16462,#fca636,#f0f921)}
+.force-scale small{font-weight:400;font-size:1em}
+.sim-success{position:absolute;top:.5em;right:.6em;z-index:3;font-size:.65em;font-weight:700;color:#2e9d57;background:rgba(255,255,255,.9);padding:.1em .6em;border-radius:8px;opacity:0;transition:opacity .3s}
+.sim-success.on{opacity:1}
+.dex-charts{display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.6em;margin-top:1em}
+.dex-chart h5{margin:0 0 .3em;font-size:.65em;line-height:1.4;font-weight:700}
+.dex-chart h5.l{color:#f28c26}.dex-chart h5.r{color:#2e78e6}
+.chart-box{position:relative;border:1px solid #d5dbe4;height:4.2em}
+.chart-box canvas{display:block;width:100%;height:100%}
+.chart-box .future{position:absolute;top:0;bottom:0;right:0;background:rgba(255,255,255,.78)}
+.chart-box .playhead{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed #282c34}
+.dex-chart[hidden]+.dex-chart{grid-column:1/-1}
+.finger-legend{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:.3em 1.2em;font-size:.6em;line-height:1.5;color:#555}
+.finger-legend i{display:inline-block;width:1em;height:1em;margin-right:.35em;vertical-align:-.15em}
+.demo3d .table-wrap{margin-top:1.5em}
+@media screen and (max-width:980px){.demo3d-body.geo,.demo3d-body.sim{grid-template-columns:1fr}.dex-charts{grid-template-columns:1fr}}
+.dex-chart:has(+ .dex-chart[hidden]){grid-column:1/-1}

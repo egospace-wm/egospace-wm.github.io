@@ -34,8 +34,8 @@ for g in range(m.ngeom):
     v = m.mesh_vert[m.mesh_vertadr[mid]: m.mesh_vertadr[mid] + m.mesh_vertnum[mid]].astype(np.float32)
     f = m.mesh_face[m.mesh_faceadr[mid]: m.mesh_faceadr[mid] + m.mesh_facenum[mid]].astype(np.int64)
     is_obj = 'object' in n
-    target = 0.5 if is_obj else 0.75                      # fraction of faces removed
-    if len(f) > 3000:
+    target = 0.75                                         # fraction of faces removed (hand links only)
+    if len(f) > 3000 and not is_obj:
         v, f = fast_simplification.simplify(v, f.astype(np.int32), target_reduction=target)
         v = v.astype(np.float32); f = f.astype(np.int64)
     side = 'object' if is_obj else ('right' if n.startswith('right_') else 'left')

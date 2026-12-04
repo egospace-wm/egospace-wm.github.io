@@ -67,7 +67,9 @@ def counterfactual(name, cond, npz, back_cut):
                 up=sc.up.tolist(), fwd=sc.fwd.tolist(), side=sc.sidev.tolist(), center=sc.view_c.tolist(), obj_center=sc.obj_c.tolist(),
                 active=sc.sides, paths={s: np.where(np.isfinite(p), p, 0).round(5).tolist() for s, p in paths.items()},
                 dist=[None if not np.isfinite(x) else round(float(x), 4) for x in sc.dist], near=near, t_touch=sc.t_touch,
-                spec={k: sc.spec[k] for k in ('withdraw', 'reroute', 'active_hands')})
+                spec={k: sc.spec[k] for k in ('withdraw', 'reroute', 'active_hands')},
+                obj_top=(sc.P[sc.is_obj][np.argmax(sc.P[sc.is_obj] @ sc.up)] + 0.05 * sc.up).round(5).tolist(),   # label anchor (as cf3d.render)
+                t_first_stop=getattr(sc, 't_first_stop', None), marker_t=int(sc.marker[0]))
     write(name, sc.P, sc.C, sc.is_obj.astype(np.uint8), hands, sc.cam_c, sc.cam_R, meta)
 
 
