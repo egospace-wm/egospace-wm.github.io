@@ -9,6 +9,8 @@
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"./assets/vendor/OrbitControls.js"}}</script>
+  <script type="module" src="demo3d.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#results">Skip to results</a>
@@ -41,6 +43,70 @@
     <section id="video" aria-label="Project video">
       <div class="grid-video" style="aspect-ratio:16/9">
         <video controls playsinline preload="metadata" poster="assets/images/egospace-video.webp" aria-label="EgoSpace project video"><source src="assets/videos/egospace-video.mp4" type="video/mp4"></video>
+      </div>
+    </section>
+
+    <section id="demos" aria-labelledby="demos-title">
+      <h3 id="demos-title">Interactive 3D Demos</h3>
+
+      <div class="task-group demo3d" id="demo-geometry" data-demo3d="cloud" data-base="assets/demo3d/geometry">
+        <h4>Geometry-Aligned Actions</h4>
+        <div class="task-copy">Head motion (blue camera), hand motion and the initial-frame point cloud share one metric 3D space. Switch to <b>head-camera view</b> to see that rendering this space from the head camera gives the action video that conditions EgoSpace.</div>
+        <div class="demo3d-body side">
+          <div class="demo3d-canvas"><span class="demo3d-loading">Loading 3D scene…</span><span class="demo3d-hint" aria-hidden="true">drag to orbit · right-drag to pan · scroll to zoom</span></div>
+          <div class="demo3d-side">
+            <div class="demo3d-video stack"><video muted loop playsinline preload="auto" poster="assets/demo3d/geometry/poster.jpg" src="assets/demo3d/geometry/action_ours.mp4" aria-label="Geometry-aligned action video (top) and EgoSpace generated video (bottom)"></video>
+              <span class="cell-label" style="top:0">Geometry-aligned action video</span><span class="cell-label ours" style="top:50%">EgoSpace generated video</span></div>
+          </div>
+        </div>
+        <div class="demo3d-bar">
+          <button class="demo3d-play" aria-label="Play or pause"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <input class="demo3d-slider" type="range" min="0" max="5" step="0.001" value="0" aria-label="Time">
+          <div class="demo3d-speed segmented" role="group" aria-label="Playback speed"><button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" class="active">1×</button></div>
+          <button class="demo3d-head demo3d-btn" aria-pressed="false">Head-camera view</button>
+          <button class="demo3d-reset demo3d-btn">Reset view</button>
+        </div>
+        <p class="demo3d-readout" aria-live="off"></p>
+      </div>
+
+      <div class="task-group demo3d" id="demo-cf" data-demo3d="cloud" data-base="assets/demo3d/cf_withdraw">
+        <h4>Counterfactual Action Following</h4>
+        <div class="task-copy">Only the hand command is edited; both models receive the same edited action (cyan hands, orange path). <span data-cf-caption="withdraw"><b>Withdraw:</b> the hands stop 5&nbsp;cm before the flask and never touch it, so the flask must stay still.</span><span data-cf-caption="reroute" hidden><b>Reroute:</b> the hand grasps the bottle and is then moved 15&nbsp;cm elsewhere, so the bottle must follow.</span></div>
+        <div class="segmented sim-tabs" role="group" aria-label="Select edit">
+          <button class="active" aria-pressed="true" data-cf-unit="withdraw" data-base="assets/demo3d/cf_withdraw" data-video="assets/videos/cf-withdraw-clip-001995.mp4" data-poster="assets/images/cf-withdraw-clip-001995.webp">Withdraw</button>
+          <button aria-pressed="false" data-cf-unit="reroute" data-base="assets/demo3d/cf_reroute" data-video="assets/videos/cf-reroute.mp4" data-poster="assets/images/cf-reroute.webp">Reroute</button>
+        </div>
+        <div class="legend-row" aria-hidden="true"><span><i class="swatch cyan"></i>edited hand command</span><span><i class="swatch orange"></i>edited hand path</span><span><i class="swatch violet"></i>object</span><span><i class="swatch red"></i>hand–object gap</span></div>
+        <div class="demo3d-body below">
+          <div class="demo3d-canvas"><span class="demo3d-loading">Loading 3D scene…</span><span class="demo3d-hint" aria-hidden="true">drag to orbit · right-drag to pan · scroll to zoom</span></div>
+          <div class="demo3d-video wide"><video muted loop playsinline preload="auto" poster="assets/images/cf-withdraw-clip-001995.webp" src="assets/videos/cf-withdraw-clip-001995.mp4" aria-label="Real video, EgoSpace and baseline rollouts of the edited action"></video></div>
+        </div>
+        <div class="demo3d-bar">
+          <button class="demo3d-play" aria-label="Play or pause"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <input class="demo3d-slider" type="range" min="0" max="5" step="0.001" value="0" aria-label="Time">
+          <div class="demo3d-speed segmented" role="group" aria-label="Playback speed"><button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" class="active">1×</button></div>
+          <button class="demo3d-reset demo3d-btn">Reset view</button>
+        </div>
+        <p class="demo3d-readout" aria-live="off"></p>
+      </div>
+
+      <div class="task-group demo3d" id="demo-sim" data-demo3d="sim" data-base="assets/demo3d/sim">
+        <h4>Dexterous Execution in Simulation</h4>
+        <div class="task-copy">“Put down the book” (H2O). Hands, camera and object are recovered from the EgoSpace rollout and retargeted to dexterous hands (right blue, left orange), which move the book through contact alone. Green ghost: the reconstructed object trajectory to follow; dots: hand–object contacts, coloured by normal force.</div>
+        <div class="demo3d-body side">
+          <div class="demo3d-canvas"><span class="demo3d-loading">Loading 3D scene…</span><span class="demo3d-hint" aria-hidden="true">drag to orbit · right-drag to pan · scroll to zoom</span></div>
+          <div class="demo3d-side">
+            <div class="demo3d-video"><video muted loop playsinline preload="auto" poster="assets/demo3d/sim/poster.jpg" src="assets/demo3d/sim/egospace.mp4" aria-label="EgoSpace generated video"></video><span class="cell-label ours" style="top:0">EgoSpace generated video</span></div>
+            <div class="legend-col" aria-hidden="true"><span><i class="swatch green"></i>reference object pose</span><span><i class="dot-scale"></i>contact force: low → high</span></div>
+          </div>
+        </div>
+        <div class="demo3d-bar">
+          <button class="demo3d-play" aria-label="Play or pause"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <input class="demo3d-slider" type="range" min="0" max="5" step="0.001" value="0" aria-label="Time">
+          <div class="demo3d-speed segmented" role="group" aria-label="Playback speed"><button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" class="active">1×</button></div>
+          <button class="demo3d-reset demo3d-btn">Reset view</button>
+        </div>
+        <p class="demo3d-readout" aria-live="off"></p>
       </div>
     </section>
 
