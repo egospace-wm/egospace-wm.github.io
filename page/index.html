@@ -40,12 +40,6 @@
       </nav>
     </header>
 
-    <section id="video" aria-label="Project video">
-      <div class="grid-video" style="aspect-ratio:16/9">
-        <video controls playsinline preload="metadata" poster="assets/images/egospace-video.webp" aria-label="EgoSpace project video"><source src="assets/videos/egospace-video.mp4" type="video/mp4"></video>
-      </div>
-    </section>
-
     <section id="demos" aria-labelledby="demos-title">
       <h3 id="demos-title">Interactive 3D Demos</h3>
 
@@ -71,35 +65,6 @@
           <button class="demo3d-reset demo3d-btn">Reset view</button>
         </div>
         <p class="demo3d-readout" aria-live="off"></p>
-      </div>
-
-      <div class="task-group demo3d" id="demo-cf" data-demo3d="cloud" data-base="assets/demo3d/cf_withdraw">
-        <h4>Counterfactual Action Following</h4>
-        <div class="task-copy">Only the hand command is edited, and both EgoSpace and the baseline receive the same edited action. <span data-cf-caption="withdraw"><b>Withdraw:</b> the hand stops 5&nbsp;cm before the object, so the object must stay still.</span><span data-cf-caption="reroute" hidden><b>Reroute:</b> the hand is moved 15&nbsp;cm sideways after lift-off, so the object must follow.</span> Top: the edited action in 3D, with the live hand–object distance. Bottom: real video vs. rollouts from the edited action.</div>
-        <div class="segmented sim-tabs" role="group" aria-label="Select edit">
-          <button class="active" aria-pressed="true" data-cf-unit="withdraw" data-base="assets/demo3d/cf_withdraw" data-video="assets/videos/cf-withdraw-clip-001995.mp4" data-poster="assets/images/cf-withdraw-clip-001995.webp">Withdraw</button>
-          <button aria-pressed="false" data-cf-unit="reroute" data-base="assets/demo3d/cf_reroute" data-video="assets/videos/cf-reroute.mp4" data-poster="assets/images/cf-reroute.webp">Reroute</button>
-        </div>
-        <div class="legend-row" aria-hidden="true"><span><i class="swatch cyan"></i>edited hand action</span><span><i class="swatch orange"></i>edited hand path</span><span><i class="swatch violet"></i>target object (point cloud)</span><span><i class="swatch green"></i>object in contact</span><span><i class="swatch dashed"></i>hand–object distance</span><span><i class="swatch frust"></i>head camera</span></div>
-        <div class="demo3d-body below">
-          <div class="demo3d-canvas"><div class="demo3d-subtitle"></div><div class="demo3d-labels"></div><span class="demo3d-loading">Loading 3D scene…</span><span class="demo3d-hint" aria-hidden="true">drag to orbit · right-drag to pan · scroll to zoom</span></div>
-          <div class="demo3d-video wide"><video data-master muted loop playsinline preload="auto" poster="assets/images/cf-withdraw-clip-001995.webp" src="assets/videos/cf-withdraw-clip-001995.mp4" aria-label="Real video, EgoSpace and baseline rollouts of the edited action"></video></div>
-        </div>
-        <div class="demo3d-bar">
-          <button class="demo3d-play" aria-label="Play or pause"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-          <input class="demo3d-slider" type="range" min="0" max="5" step="0.001" value="0" aria-label="Time">
-          <div class="demo3d-speed segmented" role="group" aria-label="Playback speed"><button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" class="active">1×</button></div>
-          <button class="demo3d-reset demo3d-btn">Reset view</button>
-        </div>
-        <div class="table-wrap narrow">
-          <table class="results-table compact">
-            <thead><tr><th class="method">Violation (%)↓</th><th>EgoHOI</th><th>Uni3C</th><th>EgoSim</th><th>GR</th><th>JCV</th><th class="ours">EgoSpace</th></tr></thead>
-            <tbody>
-              <tr><td class="method">Withdraw</td><td>66.0</td><td>34.0</td><td>28.3</td><td>60.4</td><td>45.3</td><td class="ours">22.6</td></tr>
-              <tr><td class="method">Reroute</td><td>85.4</td><td>80.5</td><td>51.2</td><td>50.0</td><td>40.5</td><td class="ours">29.3</td></tr>
-            </tbody>
-          </table>
-        </div>
       </div>
 
       <div class="task-group demo3d" id="demo-sim" data-demo3d="sim">
@@ -146,6 +111,41 @@
             </tbody>
           </table>
         </div>
+      </div>
+
+      <div class="task-group demo3d" id="demo-cf" data-demo3d="cloud" data-base="assets/demo3d/cf_withdraw">
+        <h4>Counterfactual Action Following</h4>
+        <div class="task-copy">Only the hand command is edited, and both EgoSpace and the baseline receive the same edited action. <span data-cf-caption="withdraw"><b>Withdraw:</b> the hand stops 5&nbsp;cm before the object, so the object must stay still.</span><span data-cf-caption="reroute" hidden><b>Reroute:</b> the hand is moved 15&nbsp;cm sideways after lift-off, so the object must follow.</span> Top: the edited action in 3D, with the live hand–object distance. Bottom: real video vs. rollouts from the edited action.</div>
+        <div class="segmented sim-tabs" role="group" aria-label="Select edit">
+          <button class="active" aria-pressed="true" data-cf-unit="withdraw" data-base="assets/demo3d/cf_withdraw" data-video="assets/videos/cf-withdraw-clip-001995.mp4" data-poster="assets/images/cf-withdraw-clip-001995.webp">Withdraw</button>
+          <button aria-pressed="false" data-cf-unit="reroute" data-base="assets/demo3d/cf_reroute" data-video="assets/videos/cf-reroute.mp4" data-poster="assets/images/cf-reroute.webp">Reroute</button>
+        </div>
+        <div class="legend-row" aria-hidden="true"><span><i class="swatch cyan"></i>edited hand action</span><span><i class="swatch orange"></i>edited hand path</span><span><i class="swatch violet"></i>target object (point cloud)</span><span><i class="swatch green"></i>object in contact</span><span><i class="swatch dashed"></i>hand–object distance</span><span><i class="swatch frust"></i>head camera</span></div>
+        <div class="demo3d-body below">
+          <div class="demo3d-canvas"><div class="demo3d-subtitle"></div><div class="demo3d-labels"></div><span class="demo3d-loading">Loading 3D scene…</span><span class="demo3d-hint" aria-hidden="true">drag to orbit · right-drag to pan · scroll to zoom</span></div>
+          <div class="demo3d-video wide"><video data-master muted loop playsinline preload="auto" poster="assets/images/cf-withdraw-clip-001995.webp" src="assets/videos/cf-withdraw-clip-001995.mp4" aria-label="Real video, EgoSpace and baseline rollouts of the edited action"></video></div>
+        </div>
+        <div class="demo3d-bar">
+          <button class="demo3d-play" aria-label="Play or pause"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <input class="demo3d-slider" type="range" min="0" max="5" step="0.001" value="0" aria-label="Time">
+          <div class="demo3d-speed segmented" role="group" aria-label="Playback speed"><button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" class="active">1×</button></div>
+          <button class="demo3d-reset demo3d-btn">Reset view</button>
+        </div>
+        <div class="table-wrap narrow">
+          <table class="results-table compact">
+            <thead><tr><th class="method">Violation (%)↓</th><th>EgoHOI</th><th>Uni3C</th><th>EgoSim</th><th>GR</th><th>JCV</th><th class="ours">EgoSpace</th></tr></thead>
+            <tbody>
+              <tr><td class="method">Withdraw</td><td>66.0</td><td>34.0</td><td>28.3</td><td>60.4</td><td>45.3</td><td class="ours">22.6</td></tr>
+              <tr><td class="method">Reroute</td><td>85.4</td><td>80.5</td><td>51.2</td><td>50.0</td><td>40.5</td><td class="ours">29.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="video" aria-label="Project video">
+      <div class="grid-video" style="aspect-ratio:16/9">
+        <video controls playsinline preload="metadata" poster="assets/images/egospace-video.webp" aria-label="EgoSpace project video"><source src="assets/videos/egospace-video.mp4" type="video/mp4"></video>
       </div>
     </section>
 
